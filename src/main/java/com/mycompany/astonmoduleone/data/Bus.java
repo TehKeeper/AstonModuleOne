@@ -9,6 +9,7 @@ package com.mycompany.astonmoduleone.data;
  * @author lexme
  */
 public class Bus {
+
     private final int number;
     private final String model;
     private final int mileage;
@@ -18,6 +19,17 @@ public class Bus {
         this.model = model;
         this.mileage = mileage;
     }
-    
-    
+
+    public int getNumber() {
+        return number;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public int getMileage() {
+        return mileage;
+    }
+
 }
