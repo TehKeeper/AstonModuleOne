@@ -15,23 +15,24 @@ public class Bus {
     private final int number;
     private final String model;
     private final int mileage;
+    private final int passengerAmount;
 
-    public Bus(int number, String model, int mileage) {
+    public Bus(int number, String model, int mileage, int passengerAmount) {
         this.number = number;
         this.model = model;
         this.mileage = mileage;
+        this.passengerAmount = passengerAmount;
     }
 
+    /**
+     * Получение номера автобуса
+     */
     public int getNumber() {
         return number;
     }
 
     public int getMileage() {
         return mileage;
-    }
-
-    public String getModel() {
-        return model;
     }
 
     @Override
@@ -49,6 +50,14 @@ public class Bus {
     @Override
     public int hashCode() {
         return Objects.hash(number, model, mileage);
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public int getPassengerAmount() {
+        return passengerAmount;
     }
 
 }
