@@ -18,6 +18,18 @@ public class Bus {
         this.model = model;
         this.mileage = mileage;
     }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public int getMileage() {
+        return mileage;
+    }
+
+    public String getModel() {
+        return model;
+    }
     
     
 }
