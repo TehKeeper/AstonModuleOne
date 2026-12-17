@@ -12,8 +12,17 @@ import java.util.Objects;
  */
 public class Bus {
 
+    /**
+    * Номер автобуса
+    */
     private final int number;
+    /**
+    * Модель
+    */
     private final String model;
+    /**
+    * Пробег
+    */
     private final int mileage;
     private final int passengerAmount;
 
