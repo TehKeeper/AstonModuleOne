@@ -4,11 +4,14 @@
  */
 package com.mycompany.astonmoduleone.data;
 
+import java.util.Objects;
+
 /**
  *
  * @author lexme
  */
 public class Bus {
+
     private final int number;
     private final String model;
     private final int mileage;
@@ -30,6 +33,22 @@ public class Bus {
     public String getModel() {
         return model;
     }
-    
-    
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Bus)) {
+            return false;
+        }
+        Bus typeO = (Bus) o;
+        return Objects.equals(number, typeO.number) && Objects.equals(model, typeO.model) && Objects.equals(mileage, typeO.mileage);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(number, model, mileage);
+    }
+
 }
