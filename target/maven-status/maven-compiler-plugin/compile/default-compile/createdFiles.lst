@@ -1,1 +1,6 @@
+com\mycompany\astonmoduleone\AstonModuleOne$ProgMode.class
+com\mycompany\astonmoduleone\data\Car.class
 com\mycompany\astonmoduleone\AstonModuleOne.class
+com\mycompany\astonmoduleone\UserConsoleView.class
+com\mycompany\astonmoduleone\data\Bus.class
+com\mycompany\astonmoduleone\UserConsoleView$ProgMode.class
