@@ -4,6 +4,7 @@
  */
 package com.mycompany.astonmoduleone;
 
+import com.mycompany.astonmoduleone.data.*;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -13,17 +14,51 @@ import java.util.ArrayList;
  * @author lexme
  */
 public class UserConsoleView {
-    
-    private  boolean exitCodeAccepted;
-    private  ProgMode progMode = ProgMode.REGULAR;
-    private  ArrayList<String> printList = new ArrayList<String>();
+
+    private boolean exitCodeAccepted;
+    private ProgMode progMode = ProgMode.REGULAR;
+    private ArrayList<String> printList = new ArrayList<String>();
+
+    private Bus[] busesSample = new Bus[]{new Bus(123, "Nissan", 25000), new Bus(358, "Icarus", 25000)};
+
+    private boolean entrySearch(String result) {
+        if (!result.toLowerCase().contains("search")) {
+            return false;
+        }
+
+        String[] split = result.split(" ");
+        if (split.length != 2) {
+            System.out.println("Incorrect command");
+            return true;
+        }
+
+        OutRecord<Bus> sample = searchForBus(split[1]);
+        if (sample.result()) {
+            System.out.println("Bus found! Number: " + sample.outValue().getNumber() + ", Mileage: " + sample.outValue().getMileage());
+        }
+        else{
+            System.out.println("No such bus found");
+        }
+
+        return true;
+    }
+
+    private OutRecord<Bus> searchForBus(String modelName) {
+        for (int i = 0; i < busesSample.length; i++) {
+            if (busesSample[i].getModel().equals(modelName)) {
+                return new OutRecord<Bus>(true, busesSample[i]);
+            }
+        }
+
+        return new OutRecord<Bus>(false, null);
+    }
 
     enum ProgMode {
         REGULAR,
         INPUT,
     }
-    
-    public void uiLoop(){
+
+    public void uiLoop() {
         System.out.println("Hello World!");
 
         BufferedReader r = new BufferedReader(
@@ -36,6 +71,10 @@ public class UserConsoleView {
             } catch (Exception e) {
                 continue;
 
+            }
+
+            if (entrySearch(result)) {
+                continue;
             }
 
             switch (result.toLowerCase()) {
@@ -63,4 +102,6 @@ public class UserConsoleView {
 
         System.out.println("Goodbye!");
     }
+
+    
 }

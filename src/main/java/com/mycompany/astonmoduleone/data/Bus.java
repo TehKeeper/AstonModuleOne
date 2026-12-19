@@ -24,13 +24,11 @@ public class Bus {
     * Пробег
     */
     private final int mileage;
-    private final int passengerAmount;
 
-    public Bus(int number, String model, int mileage, int passengerAmount) {
+    public Bus(int number, String model, int mileage) {
         this.number = number;
         this.model = model;
         this.mileage = mileage;
-        this.passengerAmount = passengerAmount;
     }
 
     /**
@@ -63,10 +61,6 @@ public class Bus {
 
     public String getModel() {
         return model;
-    }
-
-    public int getPassengerAmount() {
-        return passengerAmount;
     }
 
 }

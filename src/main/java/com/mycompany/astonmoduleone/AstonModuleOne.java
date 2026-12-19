@@ -27,46 +27,5 @@ public class AstonModuleOne {
         
         uiView.uiLoop();
         
-        
-        /*
-        System.out.println("Hello World!");
-
-        BufferedReader r = new BufferedReader(
-                new InputStreamReader(System.in));
-        String result = "";
-
-        while (!exitCodeAccepted) {
-            try {
-                result = r.readLine();
-            } catch (Exception e) {
-                continue;
-
-            }
-
-            switch (result.toLowerCase()) {
-                case "exit":
-                    exitCodeAccepted = true;
-                    break;
-                case "begin input":
-                    progMode = ProgMode.INPUT;
-                    break;
-                case "finish input":
-                    progMode = ProgMode.REGULAR;
-                    for (int i = 0; i < printList.size(); i++) {
-                        System.out.println("Line [" + i + "]: " + printList.get(i));
-                    }
-
-                    break;
-                default:
-                    if (progMode == ProgMode.INPUT) {
-                        printList.add(result);
-                    }
-                    break;
-            }
-
-        }
-
-        System.out.println("Goodbye!");
-*/
     }
 }
