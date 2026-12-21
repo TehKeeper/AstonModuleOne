@@ -3,6 +3,7 @@
  */
 package com.mycompany.astonmoduleone;
 
+import com.mycompany.astonmoduleone.model.samples.UserConsoleView;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
