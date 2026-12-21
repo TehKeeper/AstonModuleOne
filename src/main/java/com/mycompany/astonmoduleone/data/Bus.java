@@ -13,16 +13,16 @@ import java.util.Objects;
 public class Bus {
 
     /**
-    * Номер автобуса
-    */
+     * Номер автобуса
+     */
     private final int number;
     /**
-    * Модель
-    */
+     * Модель
+     */
     private final String model;
     /**
-    * Пробег
-    */
+     * Пробег
+     */
     private final int mileage;
 
     public Bus(int number, String model, int mileage) {
@@ -31,16 +31,15 @@ public class Bus {
         this.mileage = mileage;
     }
 
+    /**
+     * Получение номера автобуса
+     */
     public int getNumber() {
         return number;
     }
 
     public int getMileage() {
         return mileage;
-    }
-
-    public String getModel() {
-        return model;
     }
 
     @Override
@@ -59,5 +58,16 @@ public class Bus {
     public int hashCode() {
         return Objects.hash(number, model, mileage);
     }
+
+    public String getModel() {
+        return model;
+    }
+
+    @Override
+    public String toString() {
+        return "" + number + " | " + model + " | " + mileage;
+    }
+    
+    
 
 }

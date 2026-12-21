@@ -1,8 +1,11 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
-
 package com.mycompany.astonmoduleone;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
 
 /**
  *
@@ -10,7 +13,19 @@ package com.mycompany.astonmoduleone;
  */
 public class AstonModuleOne {
 
+    private static boolean exitCodeAccepted;
+    private static ProgMode progMode = ProgMode.REGULAR;
+    private static ArrayList<String> printList = new ArrayList<String>();
+
+    enum ProgMode {
+        REGULAR,
+        INPUT,
+    }
+
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        var uiView = new UserConsoleView();
+        
+        uiView.uiLoop();
+        
     }
 }
