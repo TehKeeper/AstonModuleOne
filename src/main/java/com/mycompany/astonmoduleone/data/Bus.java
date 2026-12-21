@@ -13,16 +13,16 @@ import java.util.Objects;
 public class Bus {
 
     /**
-    * Номер автобуса
-    */
+     * Номер автобуса
+     */
     private final int number;
     /**
-    * Модель
-    */
+     * Модель
+     */
     private final String model;
     /**
-    * Пробег
-    */
+     * Пробег
+     */
     private final int mileage;
 
     public Bus(int number, String model, int mileage) {
@@ -62,5 +62,12 @@ public class Bus {
     public String getModel() {
         return model;
     }
+
+    @Override
+    public String toString() {
+        return "" + number + " | " + model + " | " + mileage;
+    }
+    
+    
 
 }
