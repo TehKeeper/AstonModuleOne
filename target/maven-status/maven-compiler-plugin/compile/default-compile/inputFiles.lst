@@ -5,5 +5,6 @@ E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\data\
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\BusCollectionStrategys.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\DataSorter.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\DisplayMessage.java
-E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\logic\BusRandomGenerator.java
-E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\UserConsoleView.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\logic\collectionGenerators\BusRandomGenerator.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\logic\collectionGenerators\BusRandomGeneratorBase.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\samples\UserConsoleView.java

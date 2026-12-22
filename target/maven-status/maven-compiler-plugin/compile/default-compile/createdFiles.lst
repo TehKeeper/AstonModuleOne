@@ -1,11 +1,12 @@
 com\mycompany\astonmoduleone\data\Car.class
 com\mycompany\astonmoduleone\data\OutRecord.class
 com\mycompany\astonmoduleone\AstonModuleOne.class
+com\mycompany\astonmoduleone\model\samples\UserConsoleView$ProgMode.class
 com\mycompany\astonmoduleone\model\interfaces\BusCollectionStrategys.class
 com\mycompany\astonmoduleone\model\interfaces\DisplayMessage.class
 com\mycompany\astonmoduleone\data\Bus.class
-com\mycompany\astonmoduleone\UserConsoleView$ProgMode.class
 com\mycompany\astonmoduleone\AstonModuleOne$ProgMode.class
-com\mycompany\astonmoduleone\model\logic\BusRandomGenerator.class
-com\mycompany\astonmoduleone\UserConsoleView.class
+com\mycompany\astonmoduleone\model\logic\collectionGenerators\BusRandomGeneratorBase.class
 com\mycompany\astonmoduleone\model\interfaces\DataSorter.class
+com\mycompany\astonmoduleone\model\logic\collectionGenerators\BusRandomGenerator.class
+com\mycompany\astonmoduleone\model\samples\UserConsoleView.class

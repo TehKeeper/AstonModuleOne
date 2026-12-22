@@ -16,7 +16,8 @@ import java.util.Random;
  */
 public abstract class BusRandomGeneratorBase implements BusCollectionStrategys {
 
-    public static final String[] BUS_MODEL_ARRAY = new String[]{"ПАЗ",
+    public static final String[] BUS_MODEL_ARRAY = new String[]{
+        "ПАЗ",
         "УАЗ",
         "Nissan",
         "Икарус",
