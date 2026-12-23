@@ -5,6 +5,7 @@
 package com.mycompany.astonmoduleone.view.samples;
 
 import com.mycompany.astonmoduleone.data.*;
+import com.mycompany.astonmoduleone.model.interfaces.DisplayMessage;
 import com.mycompany.astonmoduleone.view.UserCommandMode;
 import com.mycompany.astonmoduleone.view.inputChain.*;
 import java.io.BufferedReader;
@@ -15,7 +16,7 @@ import java.util.ArrayList;
  *
  * @author lexme
  */
-public class UserConsoleView {
+public class UserConsoleView implements DisplayMessage<Bus> {
 
     private boolean exitCodeAccepted;
     private UserCommandMode progMode = UserCommandMode.REGULAR;
@@ -44,107 +45,6 @@ public class UserConsoleView {
                 .then(new WriteToFileCommand(this::writeCollectionToFile))
                 .then(new ShowElementCommand(this::showElement))
                 .then(new UnknownCommand(null));
-    }
-
-    private boolean entrySearch(String result) {
-        if (!result.toLowerCase().contains("search")) {
-            return false;
-        }
-
-        String[] split = result.split(" ");
-        if (split.length != 2) {
-            System.out.println("Incorrect command");
-            return true;
-        }
-
-        OutRecord<Bus> sample = searchForBus(split[1]);
-        if (sample.result()) {
-            System.out.println("Bus found! Number: " + sample.outValue().getNumber() + ", Mileage: " + sample.outValue().getMileage());
-        } else {
-            System.out.println("No such bus found");
-        }
-
-        return true;
-    }
-
-    private boolean parseNumber(String result) {
-        if (!result.toLowerCase().contains("parse")) {
-            return false;
-        }
-
-        String[] split = result.split(" ");
-        if (split.length != 2) {
-            System.out.println("Incorrect command");
-            return true;
-        }
-
-        try {
-            System.out.println("Parced number: " + tryParse(split[1]));
-            return true;
-        } catch (Exception e) {
-            System.out.println("Parse exception: " + e);
-            return true;
-        }
-        //return true;
-    }
-
-    private OutRecord<Bus> searchForBus(String modelName) {
-        for (int i = 0; i < busesSample.length; i++) {
-            if (busesSample[i].getModel().equals(modelName)) {
-                return new OutRecord<Bus>(true, busesSample[i]);
-            }
-        }
-
-        return new OutRecord<Bus>(false, null);
-    }
-
-    public void uiLoop() {
-        System.out.println("Hello World!");
-
-        BufferedReader r = new BufferedReader(
-                new InputStreamReader(System.in));
-        String result = "";
-
-        while (!exitCodeAccepted) {
-            try {
-                result = r.readLine();
-            } catch (Exception e) {
-                continue;
-
-            }
-
-            if (entrySearch(result)) {
-                continue;
-            }
-
-            if (parseNumber(result)) {
-                continue;
-            }
-
-            switch (result.toLowerCase()) {
-                case "exit":
-                    exitCodeAccepted = true;
-                    break;
-                case "begin input":
-                    progMode = UserCommandMode.INPUT;
-                    break;
-                case "finish input":
-                    progMode = UserCommandMode.REGULAR;
-                    for (int i = 0; i < printList.size(); i++) {
-                        System.out.println("Line [" + i + "]: " + printList.get(i));
-                    }
-
-                    break;
-                default:
-                    if (progMode == UserCommandMode.INPUT) {
-                        printList.add(result);
-                    }
-                    break;
-            }
-
-        }
-
-        System.out.println("Goodbye!");
     }
 
     public void collectionUiLoop() {
@@ -246,8 +146,20 @@ public class UserConsoleView {
     private void writeCollectionToFile(String t) {
         System.out.println("[DEBUG] Try write sorted collection to file [" + t + "]");
     }
-    
+
     private void showElement(Integer t) {
         System.out.println("[DEBUG] Show repetitions of element [" + t + "]");
+    }
+
+    @Override
+    public void display(String message) {
+        System.out.println(message);
+    }
+
+    @Override
+    public void displayArray(Bus[] array) {
+        for (int i = 0; i < array.length; i++) {
+            System.out.println("[" + i + "]:  " + array[i].toString());
+        }
     }
 }
