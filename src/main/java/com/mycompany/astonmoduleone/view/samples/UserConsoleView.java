@@ -38,8 +38,10 @@ public class UserConsoleView {
                 .then(new SingleKeyCommand("help", UserCommandMode.ANY, this::helpMessage))
                 .then(new ReadFromFileCommand(this::readFromFile))
                 .then(new ManualReadCommand(this::readManually))
+                .then(new RandomGenCommand(this::generateRandom))
                 .then(new SingleKeyCommand("end", UserCommandMode.INPUT, this::finishInput))
                 .then(new ManualLineInput(this::readInputLine))
+                .then(new WriteToFileCommand(this::writeCollectionToFile))
                 .then(new UnknownCommand(null));
     }
 
@@ -231,7 +233,16 @@ public class UserConsoleView {
         progMode = UserCommandMode.REGULAR;
         System.out.println("[DEBUG] Manual input finished");
         for (int i = 0; i < cachedManualLines.size(); i++) {
-            System.out.println("[DEBUG] [" + i + "]:  " + cachedManualLines);
+            System.out.println("[DEBUG]  [" + i + "]:  " + cachedManualLines.get(i));
         }
+    }
+
+    private void generateRandom(Integer t) {
+        linesAmount = t;
+        System.out.println("[DEBUG] Generate [" + linesAmount + "] random lines");
+    }
+
+    private void writeCollectionToFile(String t) {
+        System.out.println("[DEBUG] Try write sorted collection to file [" + t + "]");
     }
 }

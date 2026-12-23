@@ -3,6 +3,8 @@ com\mycompany\astonmoduleone\view\inputChain\UnknownCommand.class
 com\mycompany\astonmoduleone\model\interfaces\BusCollectionStrategys.class
 com\mycompany\astonmoduleone\model\FileIO\Input\TextFileReader.class
 com\mycompany\astonmoduleone\view\UserCommandMode.class
+com\mycompany\astonmoduleone\view\inputChain\RandomGenCommand.class
+com\mycompany\astonmoduleone\view\inputChain\WriteToFileCommand.class
 com\mycompany\astonmoduleone\data\Car.class
 com\mycompany\astonmoduleone\model\FileIO\Input\AbstractFileReader.class
 com\mycompany\astonmoduleone\view\inputChain\ManualLineInput.class
