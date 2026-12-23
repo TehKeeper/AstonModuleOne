@@ -31,6 +31,7 @@ public class UserConsoleView {
 
         commandChain
                 .then(new SingleKeyCommand("help", this::helpMessage))
+                .then(new ReadFromFileCommand(this::readFromFile))
                 .then(new UnknownCommand(null));
     }
 
@@ -86,19 +87,7 @@ public class UserConsoleView {
         return new OutRecord<Bus>(false, null);
     }
 
-    private boolean readFromFile(String command) {
-        String[] split = command.split(" ");
-        if (!split[0].equals("read")) {
-            return false;
-        }
-
-        if (split.length != 3) {
-            wrongCommandMessage();
-            return false;
-        }
-
-        return true;
-    }
+   
 
     public void uiLoop() {
         System.out.println("Hello World!");
@@ -151,7 +140,7 @@ public class UserConsoleView {
 
     public void collectionUiLoop() {
         System.out.println("Добро пожаловать!");
-        startMessage();
+        startMessageAndReset();
 
         BufferedReader r = new BufferedReader(
                 new InputStreamReader(System.in));
@@ -175,7 +164,7 @@ public class UserConsoleView {
         System.out.println("Команда не распознана. Введите help для списка доступных команд.");
     }
 
-    private void startMessage() {
+    private void startMessageAndReset() {
         System.out.println("Для создания коллекции введите: ");
         System.out.println(" ● read [количество элементов] [путь к файлу] для чтения из файла");
         System.out.println(" ● manual [количество элементов] для ручного ввода");
@@ -194,6 +183,10 @@ public class UserConsoleView {
         System.out.println("help - список команд");
         System.out.println("exit - выход из программы");
 
+    }
+    
+    public void readFromFile(Pair<Integer, String> pair){
+        System.out.println("[ERROR] Try read ["+pair.a()+"] from file: "+pair.b());
     }
 
     private int tryParse(String num) {

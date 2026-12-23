@@ -12,17 +12,13 @@ public abstract class AbstractCommandNode {
 
     private AbstractCommandNode nextNode;
     private boolean hasNextNode;
-    private final Runnable handler;
 
-    public AbstractCommandNode(Runnable handler) {
-        this.handler = handler;
+    public AbstractCommandNode() {
     }
 
     public void execute(CommandInputParams behavoiurParams) {
         if (conditionsMet(behavoiurParams)) {
-            if (handler != null) {
-                handler.run();
-            }
+            runHandler(behavoiurParams);
             return;
         }
 
@@ -43,7 +39,5 @@ public abstract class AbstractCommandNode {
         return nextNode;
     }
 
-    protected String commandToLower(CommandInputParams behavoiurParams) {
-        return behavoiurParams.command().toLowerCase();
-    }
+    protected abstract void runHandler(CommandInputParams behavoiurParams);
 }

@@ -8,7 +8,7 @@ package com.mycompany.astonmoduleone.view.inputChain;
  *
  * @author lexme
  */ 
-public class UnknownCommand extends AbstractCommandNode {
+public class UnknownCommand extends AbstractCommandRunnableNode {
 
     public UnknownCommand(Runnable handler) {
         super(handler);

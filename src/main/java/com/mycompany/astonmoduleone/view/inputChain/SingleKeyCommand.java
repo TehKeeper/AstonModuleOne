@@ -10,7 +10,7 @@ import com.mycompany.astonmoduleone.view.UserCommandMode;
  *
  * @author lexme
  */
-public class SingleKeyCommand extends AbstractCommandNode {
+public class SingleKeyCommand extends AbstractCommandRunnableNode {
 
     private final String key;
     private UserCommandMode expectedMode;
@@ -29,7 +29,7 @@ public class SingleKeyCommand extends AbstractCommandNode {
 
     @Override
     protected boolean conditionsMet(CommandInputParams behavoiurParams) {
-        System.out.println("Command ["+key+"]: " + behavoiurParams.command().toLowerCase() + ", equals: " + behavoiurParams.command().toLowerCase().equals(key)
+        System.out.println("[DEBUG] Command ["+key+"]: " + behavoiurParams.command().toLowerCase() + ", equals: " + behavoiurParams.command().toLowerCase().equals(key)
                 + ", expected mode: " + expectedMode + ", param mode: " + behavoiurParams.mode()+", match: "+ (behavoiurParams.mode() == expectedMode)
         );
         return behavoiurParams.command().toLowerCase().equals(key) && behavoiurParams.mode() == expectedMode;
