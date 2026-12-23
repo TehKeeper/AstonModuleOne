@@ -8,6 +8,7 @@ com\mycompany\astonmoduleone\view\inputChain\WriteToFileCommand.class
 com\mycompany\astonmoduleone\data\Car.class
 com\mycompany\astonmoduleone\model\FileIO\Input\AbstractFileReader.class
 com\mycompany\astonmoduleone\view\inputChain\ManualLineInput.class
+com\mycompany\astonmoduleone\view\inputChain\ShowElementCommand.class
 com\mycompany\astonmoduleone\view\inputChain\CommandInputParams.class
 com\mycompany\astonmoduleone\view\inputChain\SingleKeyCommand.class
 com\mycompany\astonmoduleone\model\logic\collectionGenerators\BusRandomGenerator.class

@@ -42,6 +42,7 @@ public class UserConsoleView {
                 .then(new SingleKeyCommand("end", UserCommandMode.INPUT, this::finishInput))
                 .then(new ManualLineInput(this::readInputLine))
                 .then(new WriteToFileCommand(this::writeCollectionToFile))
+                .then(new ShowElementCommand(this::showElement))
                 .then(new UnknownCommand(null));
     }
 
@@ -244,5 +245,9 @@ public class UserConsoleView {
 
     private void writeCollectionToFile(String t) {
         System.out.println("[DEBUG] Try write sorted collection to file [" + t + "]");
+    }
+    
+    private void showElement(Integer t) {
+        System.out.println("[DEBUG] Show repetitions of element [" + t + "]");
     }
 }

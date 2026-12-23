@@ -22,6 +22,7 @@ E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\RandomGenCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ReaderCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ReadFromFileCommand.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ShowElementCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\SingleKeyCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\UnknownCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\WriteToFileCommand.java
