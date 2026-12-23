@@ -24,14 +24,22 @@ public class UserConsoleView {
     private Bus[] busesSample = new Bus[]{new Bus(123, "Nissan", 25000), new Bus(358, "Icarus", 25000)};
     AbstractCommandNode commandChain;
 
+    private final ArrayList<String> cachedManualLines = new ArrayList<String>();
+    private int linesAmount = 0;
+
     public UserConsoleView() {
-        commandChain = new SingleKeyCommand("exit", () -> {
-            exitCodeAccepted = true;
-        });
+
+        commandChain = new SingleKeyCommand("start", UserCommandMode.ANY, this::startMessageAndReset);
 
         commandChain
-                .then(new SingleKeyCommand("help", this::helpMessage))
+                .then(new SingleKeyCommand("exit", UserCommandMode.ANY, () -> {
+                    exitCodeAccepted = true;
+                }))
+                .then(new SingleKeyCommand("help", UserCommandMode.ANY, this::helpMessage))
                 .then(new ReadFromFileCommand(this::readFromFile))
+                .then(new ManualReadCommand(this::readManually))
+                .then(new SingleKeyCommand("end", UserCommandMode.INPUT, this::finishInput))
+                .then(new ManualLineInput(this::readInputLine))
                 .then(new UnknownCommand(null));
     }
 
@@ -86,8 +94,6 @@ public class UserConsoleView {
 
         return new OutRecord<Bus>(false, null);
     }
-
-   
 
     public void uiLoop() {
         System.out.println("Hello World!");
@@ -165,6 +171,9 @@ public class UserConsoleView {
     }
 
     private void startMessageAndReset() {
+        cachedManualLines.clear();
+        linesAmount = 0;
+        progMode = UserCommandMode.REGULAR;
         System.out.println("Для создания коллекции введите: ");
         System.out.println(" ● read [количество элементов] [путь к файлу] для чтения из файла");
         System.out.println(" ● manual [количество элементов] для ручного ввода");
@@ -173,6 +182,7 @@ public class UserConsoleView {
     }
 
     private void helpMessage() {
+        progMode = UserCommandMode.REGULAR;
         System.out.println("start - вернуться к началу программы");
         System.out.println("Для создания коллекции введите: ");
         System.out.println(" ● read [количество элементов] [путь к файлу] для чтения из файла");
@@ -184,9 +194,10 @@ public class UserConsoleView {
         System.out.println("exit - выход из программы");
 
     }
-    
-    public void readFromFile(Pair<Integer, String> pair){
-        System.out.println("[ERROR] Try read ["+pair.a()+"] from file: "+pair.b());
+
+    public void readFromFile(Pair<Integer, String> pair) {
+        linesAmount = pair.a();
+        System.out.println("[DEBUG] Try read [" + pair.a() + "] from file: " + pair.b());
     }
 
     private int tryParse(String num) {
@@ -201,5 +212,26 @@ public class UserConsoleView {
 
         }
 
+    }
+
+    private void readManually(Integer t) {
+        progMode = UserCommandMode.INPUT;
+        cachedManualLines.clear();
+        linesAmount = t;
+        System.out.println("[DEBUG] Try read [" + t + "] items manually");
+        System.out.println("Введите данные автобусов в формате [номер]<пробел>[модель]<пробел>[пробег]");
+
+    }
+
+    private void readInputLine(String s) {
+        cachedManualLines.add(s);
+    }
+
+    private void finishInput() {
+        progMode = UserCommandMode.REGULAR;
+        System.out.println("[DEBUG] Manual input finished");
+        for (int i = 0; i < cachedManualLines.size(); i++) {
+            System.out.println("[DEBUG] [" + i + "]:  " + cachedManualLines);
+        }
     }
 }

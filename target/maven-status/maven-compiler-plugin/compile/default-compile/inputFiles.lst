@@ -17,6 +17,9 @@ E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\AbstractCommandNode.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\AbstractCommandRunnableNode.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\CommandInputParams.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ManualLineInput.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ManualReadCommand.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ReaderCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ReadFromFileCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\SingleKeyCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\UnknownCommand.java

@@ -29,10 +29,12 @@ public class SingleKeyCommand extends AbstractCommandRunnableNode {
 
     @Override
     protected boolean conditionsMet(CommandInputParams behavoiurParams) {
+        /*
         System.out.println("[DEBUG] Command ["+key+"]: " + behavoiurParams.command().toLowerCase() + ", equals: " + behavoiurParams.command().toLowerCase().equals(key)
                 + ", expected mode: " + expectedMode + ", param mode: " + behavoiurParams.mode()+", match: "+ (behavoiurParams.mode() == expectedMode)
         );
-        return behavoiurParams.command().toLowerCase().equals(key) && behavoiurParams.mode() == expectedMode;
+*/
+        return behavoiurParams.command().toLowerCase().equals(key) && (behavoiurParams.mode() == expectedMode || expectedMode == UserCommandMode.ANY);
 
     }
 

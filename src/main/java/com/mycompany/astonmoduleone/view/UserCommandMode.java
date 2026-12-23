@@ -11,4 +11,5 @@ package com.mycompany.astonmoduleone.view;
 public enum UserCommandMode {
         REGULAR,
         INPUT,
+        ANY
     }

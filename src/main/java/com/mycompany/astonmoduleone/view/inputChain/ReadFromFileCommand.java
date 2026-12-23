@@ -5,51 +5,41 @@
 package com.mycompany.astonmoduleone.view.inputChain;
 
 import com.mycompany.astonmoduleone.data.Pair;
-import com.mycompany.astonmoduleone.view.UserCommandMode;
 import java.util.function.Consumer;
 
 /**
  *
  * @author lexme
  */
-public class ReadFromFileCommand extends AbstractCommandConsumerNode<Pair<Integer, String>> {
+public class ReadFromFileCommand extends ReaderCommand<Pair<Integer, String>> {
+
+    @Override
+    protected int getCommandInLineCount() {
+        return 3;
+    }
 
     public ReadFromFileCommand(Consumer<Pair<Integer, String>> handler) {
         super(handler);
+    }
+    
+    @Override
+    protected String getCommandKey(){
+        return "read";
     }
 
     private String filePath = "";
     private int intAmount = 0;
 
     @Override
-    protected boolean conditionsMet(CommandInputParams behavoiurParams) {
-        if (behavoiurParams.mode() != UserCommandMode.REGULAR) {
-            return false;
-        }
-
-        String[] splitString = behavoiurParams.command().split(" ");
-        if (splitString.length != 3) {
-            return false;
-        }
-
-        if (!splitString[0].equals("read")) {
-            return false;
-        }
-
-        try {
-            intAmount = Integer.parseInt(splitString[1].trim());
-        } catch (Exception e) {
-            return false;
-        }
-
-        filePath = splitString[2].trim();
-        //System.out.println("[DEBUG] Try read ["+intAmount+"] from file: "+filePath);
-        return true;
+    protected Pair<Integer, String> convert(CommandInputParams behavoiurParams) {
+        return new Pair<Integer, String>(intAmount, filePath);
     }
 
     @Override
-    protected Pair<Integer, String> convert(CommandInputParams behavoiurParams) {
-        return new Pair<Integer, String>(intAmount, filePath);
+    protected boolean parseArray(String[] outValue) {
+        filePath = outValue[2].trim();
+        intAmount = Integer.parseInt(outValue[1].trim());
+        return true;
     }
 
 }
