@@ -3,9 +3,12 @@
  */
 package com.mycompany.astonmoduleone;
 
-import com.mycompany.astonmoduleone.model.samples.UserConsoleView;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import com.mycompany.astonmoduleone.model.ControllerBridge;
+import com.mycompany.astonmoduleone.model.FileIO.Output.TextFileWriter;
+import com.mycompany.astonmoduleone.model.interfaces.BusFileWriter;
+import com.mycompany.astonmoduleone.model.interfaces.UiBridge;
+import com.mycompany.astonmoduleone.model.logic.collectionGenerators.*;
+import com.mycompany.astonmoduleone.view.samples.UserConsoleView;
 import java.util.ArrayList;
 
 /**
@@ -24,9 +27,16 @@ public class AstonModuleOne {
     }
 
     public static void main(String[] args) {
-        var uiView = new UserConsoleView();
+
+        BusRandomGeneratorBase busGenerator = new BusRandomGenerator();
+        BusFileWriter writer = new TextFileWriter();
         
-        uiView.uiLoop();
+        UiBridge uiBridge = new ControllerBridge(busGenerator, writer);
+        
+        
+        var uiView = new UserConsoleView(uiBridge);
+        
+        uiView.collectionUiLoop();
         
     }
 }

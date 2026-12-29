@@ -16,7 +16,8 @@ import java.util.Random;
  */
 public abstract class BusRandomGeneratorBase implements BusCollectionStrategys {
 
-    public static final String[] BUS_MODEL_ARRAY = new String[]{"ПАЗ",
+    public static final String[] BUS_MODEL_ARRAY = new String[]{
+        "ПАЗ",
         "УАЗ",
         "Nissan",
         "Икарус",
@@ -30,7 +31,7 @@ public abstract class BusRandomGeneratorBase implements BusCollectionStrategys {
         "MAN",
         "Solaris",
         "ГАЗель",};
-    protected final int namesLenght = BusRandomGenerator.BUS_MODEL_ARRAY.length;
+    protected final int namesLenght = BusRandomGeneratorBase.BUS_MODEL_ARRAY.length;
     protected final Random random = new Random();
 
     @Override
@@ -48,7 +49,7 @@ public abstract class BusRandomGeneratorBase implements BusCollectionStrategys {
     protected abstract Bus getRandomBus();
 
     protected String getRandomModel() {
-        return BusRandomGenerator.BUS_MODEL_ARRAY[random.nextInt(namesLenght)];
+        return BusRandomGeneratorBase.BUS_MODEL_ARRAY[random.nextInt(namesLenght)];
     }
 
 }

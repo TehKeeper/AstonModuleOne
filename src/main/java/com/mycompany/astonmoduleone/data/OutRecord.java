@@ -9,4 +9,5 @@ package com.mycompany.astonmoduleone.data;
  * @author lexme
  */
 public record OutRecord<T> (boolean result, T outValue) {   
+    
 }
