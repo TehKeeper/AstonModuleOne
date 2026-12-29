@@ -171,8 +171,12 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
 
     @Override
     public void generateAndWrite(Pair<Integer, String> pair) {
-         bridge.generateAndWrite(pair);
-
+        try {
+            bridge.generateAndWrite(pair);
+             System.out.println("Данные " + pair.a() + " автобусов успешно записаны в файл "+pair.b());
+        } catch (Exception e) {
+            System.out.println("[ERROR] " + e);
+        }
 
     }
 }

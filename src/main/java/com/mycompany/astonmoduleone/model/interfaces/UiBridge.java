@@ -17,7 +17,7 @@ public interface UiBridge {
 
     void readManually(Integer t);
 
-    void generateAndWrite(Pair<Integer, String> pair) ;
+    void generateAndWrite(Pair<Integer, String> pair) throws Exception;
 
     void generateRandom(Integer t);
 

@@ -36,12 +36,8 @@ public class ControllerBridge implements UiBridge {
     }
 
     @Override
-    public void generateAndWrite(Pair<Integer, String> t) {
-        try{
-             writer.write(t.b(), busGenerator.getCollectionRecord(t.a()));
-        }catch(Exception e){
-            System.out.println("[ERROR] "+e);
-        }
+    public void generateAndWrite(Pair<Integer, String> t) throws Exception {
+        writer.write(t.b(), busGenerator.getCollectionRecord(t.a()));
         
     }
 
