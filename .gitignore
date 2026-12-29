@@ -26,3 +26,4 @@ replay_pid*
 # IntelliJ IDEA
 .idea/
 *.iml
+/src/main/java/com/mycompany/astonmoduleone/TEMP

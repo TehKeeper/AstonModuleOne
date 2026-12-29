@@ -31,7 +31,7 @@ public abstract class BusRandomGeneratorBase implements BusCollectionStrategys {
         "MAN",
         "Solaris",
         "ГАЗель",};
-    protected final int namesLenght = BusRandomGenerator.BUS_MODEL_ARRAY.length;
+    protected final int namesLenght = BusRandomGeneratorBase.BUS_MODEL_ARRAY.length;
     protected final Random random = new Random();
 
     @Override
@@ -49,7 +49,7 @@ public abstract class BusRandomGeneratorBase implements BusCollectionStrategys {
     protected abstract Bus getRandomBus();
 
     protected String getRandomModel() {
-        return BusRandomGenerator.BUS_MODEL_ARRAY[random.nextInt(namesLenght)];
+        return BusRandomGeneratorBase.BUS_MODEL_ARRAY[random.nextInt(namesLenght)];
     }
 
 }
