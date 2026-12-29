@@ -5,7 +5,7 @@
 package com.mycompany.astonmoduleone.view.inputChain;
 
 import com.mycompany.astonmoduleone.data.OutRecord;
-import com.mycompany.astonmoduleone.view.UserCommandMode;
+import com.mycompany.astonmoduleone.view.enums.UserCommandMode;
 import java.util.function.Consumer;
 
 /**

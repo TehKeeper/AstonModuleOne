@@ -6,8 +6,10 @@ package com.mycompany.astonmoduleone.view.samples;
 
 import com.mycompany.astonmoduleone.data.*;
 import com.mycompany.astonmoduleone.model.interfaces.DisplayMessage;
+import com.mycompany.astonmoduleone.model.interfaces.SortingSelector;
 import com.mycompany.astonmoduleone.model.interfaces.UiBridge;
-import com.mycompany.astonmoduleone.view.UserCommandMode;
+import com.mycompany.astonmoduleone.model.interfaces.UiBridgeWithSorting;
+import com.mycompany.astonmoduleone.view.enums.*;
 import com.mycompany.astonmoduleone.view.inputChain.*;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -29,9 +31,9 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
 
     private final ArrayList<String> cachedManualLines = new ArrayList<String>();
     private int linesAmount = 0;
-    private final UiBridge bridge;
+    private final UiBridgeWithSorting bridge;
 
-    public UserConsoleView(UiBridge bridge) {
+    public UserConsoleView(UiBridgeWithSorting bridge) {
         this.bridge = bridge;
 
         commandChain = new SingleKeyCommand("start", UserCommandMode.ANY, this::startMessageAndReset);
@@ -49,7 +51,10 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
                 .then(new WriteToFileCommand(this::writeCollectionToFile))
                 .then(new ShowElementCommand(this::showElement))
                 .then(new SourceWriter(this::generateAndWrite))
+                .then(new SortingCommand("sortWith", this::sortWith))
+                .then(new SortingCommand("sortBy", this::sortBy))
                 .then(new UnknownCommand(null));
+
     }
 
     public void collectionUiLoop() {
@@ -96,11 +101,23 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
         System.out.println(" ● read [количество элементов] [путь к файлу] для чтения из файла");
         System.out.println(" ● manual [количество элементов] для ручного ввода");
         System.out.println(" ● rand [количество элементов] для создания случайной коллекции");
+        System.out.println("~~~~~~");
+        System.out.println("sortBy [тип переменной] - выбор переменной для сортировки");
+        System.out.println(" ● number - номер автобуса");
+        System.out.println(" ● name - по марке автобуса");
+        System.out.println(" ● mileage - по пробегу");
+        System.out.println("~~~~~~");
+        System.out.println("sortWith [тип сортировщика] - выбор сортировщика для сортировки");
+        System.out.println(" ● bubble - пузырьковая");
+        System.out.println(" ● quick - быстрая");
+        System.out.println(" ● merge - объединением");
+        System.out.println("~~~~~~");
         System.out.println("write [путь к файлу] - вывести отсортированный массив в файл");
+        System.out.println("~~~~~~");
         System.out.println("show [количество элементов] - показать количество вхождения элемента в коллекции");
         System.out.println("help - список команд");
         System.out.println("exit - выход из программы");
-
+        System.out.println("==============================================================h");
     }
 
     @Override
@@ -173,10 +190,45 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
     public void generateAndWrite(Pair<Integer, String> pair) {
         try {
             bridge.generateAndWrite(pair);
-             System.out.println("Данные " + pair.a() + " автобусов успешно записаны в файл "+pair.b());
+            System.out.println("Данные " + pair.a() + " автобусов успешно записаны в файл " + pair.b());
         } catch (Exception e) {
             System.out.println("[ERROR] " + e);
         }
 
+    }
+
+    public void sortBy(String busVariableType) {
+        switch (busVariableType.toLowerCase()) {
+            case "number":
+                bridge.sortBy(FieldSortMode.NUMBER);
+                break;
+            case "mileage":
+                bridge.sortBy(FieldSortMode.MILEAGE);
+                break;
+            case "name":
+                bridge.sortBy(FieldSortMode.NAME);
+                break;
+            default:
+                System.out.println("Неизвестный вид поля!");
+                break;
+        }
+
+    }
+
+    public void sortWith(String sorterType) {
+        switch (sorterType.toLowerCase()) {
+            case "bubble":
+                bridge.sortWith(SortingMode.BUBBLE);
+                break;
+            case "merge":
+                bridge.sortWith(SortingMode.MERGE);
+                break;
+            case "quick":
+                bridge.sortWith(SortingMode.QUICK);
+                break;
+            default:
+                System.out.println("Неизвестный вид поля!");
+                break;
+        }
     }
 }

@@ -5,7 +5,7 @@
 package com.mycompany.astonmoduleone.view.inputChain;
 
 import com.mycompany.astonmoduleone.data.OutRecord;
-import com.mycompany.astonmoduleone.view.UserCommandMode;
+import com.mycompany.astonmoduleone.view.enums.UserCommandMode;
 import java.util.function.Consumer;
 
 /**
@@ -25,7 +25,7 @@ public abstract class ReaderCommand<T> extends AbstractCommandConsumerNode<T> {
     protected boolean conditionsMet(CommandInputParams behavoiurParams) {
         intAmount = 0;
         OutRecord<String[]> resultRec = conditionsResult(behavoiurParams);
-        //System.out.println("[DEBUG] Conditions for key [" + getCommandKey() + "] result record " + resultRec);
+        System.out.println("[DEBUG] Conditions for key [" + getCommandKey() + "] result record " + resultRec + "");
         return resultRec.result() && parseArray(resultRec.outValue());
     }
 
@@ -41,7 +41,9 @@ public abstract class ReaderCommand<T> extends AbstractCommandConsumerNode<T> {
             return defaultString;
         }
 
-        if (!splitString[0].equals(getCommandKey())) {
+        boolean commandKeyMatch = !splitString[0].toLowerCase().equals(getCommandKey());
+        //System.out.println("[DEBUG] Command key match[" + commandKeyMatch);
+        if (commandKeyMatch) {
             return defaultString;
         }
 

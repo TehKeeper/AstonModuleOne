@@ -4,25 +4,33 @@
  */
 package com.mycompany.astonmoduleone.model;
 
+import com.mycompany.astonmoduleone.data.Bus;
 import com.mycompany.astonmoduleone.data.Pair;
 import com.mycompany.astonmoduleone.model.interfaces.BusFileWriter;
-import com.mycompany.astonmoduleone.model.interfaces.UiBridge;
+import com.mycompany.astonmoduleone.model.interfaces.DisplayMessage;
+import com.mycompany.astonmoduleone.model.interfaces.UiBridgeWithSorting;
 import com.mycompany.astonmoduleone.model.logic.collectionGenerators.BusRandomGeneratorBase;
-import java.io.IOException;
+import com.mycompany.astonmoduleone.view.enums.FieldSortMode;
+import com.mycompany.astonmoduleone.view.enums.SortingMode;
+import com.mycompany.astonmoduleone.view.samples.UserConsoleView;
 
 /**
  *
  * @author lexme
  */
-public class ControllerBridge implements UiBridge {
+public class ControllerBridge implements UiBridgeWithSorting {
 
     private final BusRandomGeneratorBase busGenerator;
     private final BusFileWriter writer;
 
+    private FieldSortMode fieldMode = FieldSortMode.NUMBER;
+    private SortingMode sortMode = SortingMode.BUBBLE;
+    private DisplayMessage<Bus> uiView;
+
     public ControllerBridge(BusRandomGeneratorBase busGenerator, BusFileWriter writer) {
         this.busGenerator = busGenerator;
         this.writer = writer;
-        
+
     }
 
     @Override
@@ -38,7 +46,7 @@ public class ControllerBridge implements UiBridge {
     @Override
     public void generateAndWrite(Pair<Integer, String> t) throws Exception {
         writer.write(t.b(), busGenerator.getCollectionRecord(t.a()));
-        
+
     }
 
     @Override
@@ -53,7 +61,38 @@ public class ControllerBridge implements UiBridge {
 
     @Override
     public void writeCollectionToFile(String t) {
-        
+
     }
-    
+
+    public void sortBy(String busVariableType) {
+        System.out.println("[DEBUG] Bridge: sort by");
+    }
+
+    public void sortWith(String sorterType) {
+        System.out.println("[DEBUG] Bridge: sort with");
+    }
+
+    @Override
+    public void sortBy(FieldSortMode fieldSortType) {
+        System.out.println("[DEBUG] Bridge: sort by " + fieldSortType + " field");
+    }
+
+    @Override
+    public void sortWith(SortingMode sortingType) {
+        //System.out.println("[DEBUG] Bridge: sort with " + sortingType + " algo");
+        try {
+            System.out.println("[DEBUG] View: " + uiView);
+            uiView.display("[DEBUG] Bridge: sort with " + sortingType + " algo");
+        } catch (Exception e) {
+            throw e;
+        }
+
+    }
+
+    @Override
+    public void setView(UserConsoleView uiView) {
+        this.uiView = uiView;
+        System.out.println("[DEBUG] View set: " + uiView);
+    }
+
 }

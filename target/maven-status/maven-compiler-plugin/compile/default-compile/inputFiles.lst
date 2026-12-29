@@ -10,11 +10,17 @@ E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\BusFileWriter.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\DataSorter.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\DisplayMessage.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\SortingSelector.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\UiBridge.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\UiBridgeWithSorting.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\interfaces\Validator.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\logic\collectionGenerators\BusRandomGenerator.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\logic\collectionGenerators\BusRandomGeneratorBase.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\model\logic\validator\BusValidator.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\TEMP\BusBuilder.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\enums\FieldSortMode.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\enums\SortingMode.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\enums\UserCommandMode.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\AbstractCommandConsumerNode.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\AbstractCommandNode.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\AbstractCommandRunnableNode.java
@@ -26,8 +32,8 @@ E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ReadFromFileCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\ShowElementCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\SingleKeyCommand.java
+E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\SortingCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\SourceWriter.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\UnknownCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\inputChain\WriteToFileCommand.java
 E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\samples\UserConsoleView.java
-E:\Java Projects\AstonModuleOne\src\main\java\com\mycompany\astonmoduleone\view\UserCommandMode.java
