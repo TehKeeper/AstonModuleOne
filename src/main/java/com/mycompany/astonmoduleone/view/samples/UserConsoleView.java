@@ -6,9 +6,11 @@ package com.mycompany.astonmoduleone.view.samples;
 
 import com.mycompany.astonmoduleone.data.*;
 import com.mycompany.astonmoduleone.model.interfaces.DisplayMessage;
+import com.mycompany.astonmoduleone.model.interfaces.UiBridge;
 import com.mycompany.astonmoduleone.view.UserCommandMode;
 import com.mycompany.astonmoduleone.view.inputChain.*;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 
@@ -16,7 +18,7 @@ import java.util.ArrayList;
  *
  * @author lexme
  */
-public class UserConsoleView implements DisplayMessage<Bus> {
+public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
 
     private boolean exitCodeAccepted;
     private UserCommandMode progMode = UserCommandMode.REGULAR;
@@ -27,8 +29,10 @@ public class UserConsoleView implements DisplayMessage<Bus> {
 
     private final ArrayList<String> cachedManualLines = new ArrayList<String>();
     private int linesAmount = 0;
+    private final UiBridge bridge;
 
-    public UserConsoleView() {
+    public UserConsoleView(UiBridge bridge) {
+        this.bridge = bridge;
 
         commandChain = new SingleKeyCommand("start", UserCommandMode.ANY, this::startMessageAndReset);
 
@@ -44,6 +48,7 @@ public class UserConsoleView implements DisplayMessage<Bus> {
                 .then(new ManualLineInput(this::readInputLine))
                 .then(new WriteToFileCommand(this::writeCollectionToFile))
                 .then(new ShowElementCommand(this::showElement))
+                .then(new SourceWriter(this::generateAndWrite))
                 .then(new UnknownCommand(null));
     }
 
@@ -58,7 +63,7 @@ public class UserConsoleView implements DisplayMessage<Bus> {
         while (!exitCodeAccepted) {
             try {
                 command = r.readLine();
-            } catch (Exception e) {
+            } catch (IOException e) {
                 wrongCommandMessage();
                 continue;
             }
@@ -98,31 +103,21 @@ public class UserConsoleView implements DisplayMessage<Bus> {
 
     }
 
+    @Override
     public void readFromFile(Pair<Integer, String> pair) {
         linesAmount = pair.a();
         System.out.println("[DEBUG] Try read [" + pair.a() + "] from file: " + pair.b());
+        bridge.readFromFile(pair);
     }
 
-    private int tryParse(String num) {
-        try {
-            int n1 = Integer.parseInt(num);
-            System.out.println("Nice boy!");
-            return n1;
-        } catch (Exception e) {
-            System.out.println("Naughty boy! That's not a number!");
-
-            throw new IllegalArgumentException();
-
-        }
-
-    }
-
-    private void readManually(Integer t) {
+    @Override
+    public void readManually(Integer t) {
         progMode = UserCommandMode.INPUT;
         cachedManualLines.clear();
         linesAmount = t;
         System.out.println("[DEBUG] Try read [" + t + "] items manually");
         System.out.println("Введите данные автобусов в формате [номер]<пробел>[модель]<пробел>[пробег]");
+        bridge.readManually(t);
 
     }
 
@@ -130,7 +125,7 @@ public class UserConsoleView implements DisplayMessage<Bus> {
         cachedManualLines.add(s);
     }
 
-    private void finishInput() {
+    public void finishInput() {
         progMode = UserCommandMode.REGULAR;
         System.out.println("[DEBUG] Manual input finished");
         for (int i = 0; i < cachedManualLines.size(); i++) {
@@ -138,17 +133,28 @@ public class UserConsoleView implements DisplayMessage<Bus> {
         }
     }
 
-    private void generateRandom(Integer t) {
+    @Override
+    public void generateRandom(Integer t) {
         linesAmount = t;
         System.out.println("[DEBUG] Generate [" + linesAmount + "] random lines");
+        bridge.generateRandom(t);
     }
 
-    private void writeCollectionToFile(String t) {
+    @Override
+    public void writeCollectionToFile(String t) {
         System.out.println("[DEBUG] Try write sorted collection to file [" + t + "]");
+        bridge.writeCollectionToFile(t);
     }
 
-    private void showElement(Integer t) {
+    /**
+     * OBSOLETE! now required element type
+     *
+     * @param t
+     */
+    @Override
+    public void showElement(Integer t) {
         System.out.println("[DEBUG] Show repetitions of element [" + t + "]");
+        bridge.showElement(t);
     }
 
     @Override
@@ -161,5 +167,12 @@ public class UserConsoleView implements DisplayMessage<Bus> {
         for (int i = 0; i < array.length; i++) {
             System.out.println("[" + i + "]:  " + array[i].toString());
         }
+    }
+
+    @Override
+    public void generateAndWrite(Pair<Integer, String> pair) {
+         bridge.generateAndWrite(pair);
+
+
     }
 }

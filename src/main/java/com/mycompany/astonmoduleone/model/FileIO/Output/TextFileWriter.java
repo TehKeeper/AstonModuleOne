@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 
 public class TextFileWriter implements BusFileWriter {
+
     @Override
     public void write(String path, OutRecord<Bus[]> buses) throws IOException {
         if (path == null || path.isBlank()) {
@@ -25,11 +26,13 @@ public class TextFileWriter implements BusFileWriter {
             throw new IllegalArgumentException("Размер массива не должен быть равен 0.");
         }
 
+        Path targetPath = Path.of(path);
 
-        Path target = Path.of(path);
-        try (BufferedWriter bw = Files.newBufferedWriter(target, StandardCharsets.UTF_8, StandardOpenOption.APPEND)) {
+        try (BufferedWriter bw = Files.newBufferedWriter(targetPath, StandardCharsets.UTF_8, Files.exists(targetPath) ? StandardOpenOption.APPEND : StandardOpenOption.CREATE_NEW)) {
             for (Bus bus : buses.outValue()) {
-                if (bus == null) continue;
+                if (bus == null) {
+                    continue;
+                }
                 bw.write(bus.toString());
                 bw.newLine();
             }

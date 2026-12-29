@@ -14,9 +14,8 @@ import java.util.function.Consumer;
  */
 public abstract class ReaderCommand<T> extends AbstractCommandConsumerNode<T> {
 
-    
-    
     protected int intAmount = 0;
+    private final OutRecord<String[]> defaultString = new OutRecord<String[]>(false, new String[0]);
 
     public ReaderCommand(Consumer<T> handler) {
         super(handler);
@@ -26,37 +25,37 @@ public abstract class ReaderCommand<T> extends AbstractCommandConsumerNode<T> {
     protected boolean conditionsMet(CommandInputParams behavoiurParams) {
         intAmount = 0;
         OutRecord<String[]> resultRec = conditionsResult(behavoiurParams);
-
+        //System.out.println("[DEBUG] Conditions for key [" + getCommandKey() + "] result record " + resultRec);
         return resultRec.result() && parseArray(resultRec.outValue());
     }
 
-    
     private OutRecord<String[]> conditionsResult(CommandInputParams behavoiurParams) {
         intAmount = 0;
         if (behavoiurParams.mode() != UserCommandMode.REGULAR) {
-            return new OutRecord<String[]>(false, new String[0]);
+            return defaultString;
         }
 
         String[] splitString = behavoiurParams.command().split(" ");
-        if (splitString.length != getCommandInLineCount()) {
-            return new OutRecord<String[]>(false, new String[0]);
+        //System.out.println("[DEBUG] Command [" + getCommandKey() + "] argument count: " + splitString.length + ", expected: " + getCommandInLineCount());
+        if (splitString.length != getCommandInLineCount() && getCommandInLineCount() > 0) {
+            return defaultString;
         }
 
         if (!splitString[0].equals(getCommandKey())) {
-            return new OutRecord<String[]>(false, new String[0]);
+            return defaultString;
         }
 
         try {
             Integer.parseInt(splitString[1].trim());
         } catch (Exception e) {
-            return new OutRecord<String[]>(false, new String[0]);
+            return defaultString;
         }
 
         return new OutRecord<String[]>(true, splitString);
     }
 
     protected abstract boolean parseArray(String[] outValue);
-    
+
     protected abstract String getCommandKey();
 
     protected abstract int getCommandInLineCount();
