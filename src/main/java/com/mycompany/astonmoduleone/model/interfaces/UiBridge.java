@@ -5,6 +5,7 @@
 package com.mycompany.astonmoduleone.model.interfaces;
 
 import com.mycompany.astonmoduleone.data.Pair;
+import com.mycompany.astonmoduleone.view.enums.FieldSortMode;
 import java.io.IOException;
 
 /**
@@ -28,5 +29,20 @@ public interface UiBridge {
     void showElement(Integer t);
 
     void writeCollectionToFile(String path);
+
+
+    
+    
+    /**
+     * Выбор переменной, по которой должна проводиться сортировка
+     * @param busVariableType 
+     */
+    //void sortBy(String busVariableType);
+    
+    /**
+     * Выбор типа сортировщика
+     * @param sorterType 
+     */
+    //void sortWith(String sorterType);
     
 }
