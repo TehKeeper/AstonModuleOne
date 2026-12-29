@@ -3,6 +3,7 @@ com\mycompany\astonmoduleone\view\inputChain\AbstractCommandConsumerNode.class
 com\mycompany\astonmoduleone\view\inputChain\UnknownCommand.class
 com\mycompany\astonmoduleone\model\interfaces\BusCollectionStrategys.class
 com\mycompany\astonmoduleone\model\FileIO\Input\TextFileReader.class
+com\mycompany\astonmoduleone\tools\EnumTranslations.class
 com\mycompany\astonmoduleone\view\enums\UserCommandMode.class
 com\mycompany\astonmoduleone\view\inputChain\RandomGenCommand.class
 com\mycompany\astonmoduleone\model\FileIO\Output\TextFileWriter.class
@@ -21,6 +22,7 @@ com\mycompany\astonmoduleone\data\OutRecord.class
 com\mycompany\astonmoduleone\model\interfaces\Validator.class
 com\mycompany\astonmoduleone\view\inputChain\ReaderCommand.class
 com\mycompany\astonmoduleone\model\interfaces\UiBridgeWithSorting.class
+com\mycompany\astonmoduleone\tools\EnumTranslations$1.class
 com\mycompany\astonmoduleone\view\enums\FieldSortMode.class
 com\mycompany\astonmoduleone\data\Bus.class
 com\mycompany\astonmoduleone\view\inputChain\AbstractCommandNode.class

@@ -10,6 +10,7 @@ import com.mycompany.astonmoduleone.model.interfaces.BusFileWriter;
 import com.mycompany.astonmoduleone.model.interfaces.DisplayMessage;
 import com.mycompany.astonmoduleone.model.interfaces.UiBridgeWithSorting;
 import com.mycompany.astonmoduleone.model.logic.collectionGenerators.BusRandomGeneratorBase;
+import com.mycompany.astonmoduleone.tools.EnumTranslations;
 import com.mycompany.astonmoduleone.view.enums.FieldSortMode;
 import com.mycompany.astonmoduleone.view.enums.SortingMode;
 import com.mycompany.astonmoduleone.view.samples.UserConsoleView;
@@ -74,18 +75,14 @@ public class ControllerBridge implements UiBridgeWithSorting {
 
     @Override
     public void sortBy(FieldSortMode fieldSortType) {
-        System.out.println("[DEBUG] Bridge: sort by " + fieldSortType + " field");
+        fieldMode = fieldSortType;
+        displaySortingParams();
     }
 
     @Override
     public void sortWith(SortingMode sortingType) {
-        //System.out.println("[DEBUG] Bridge: sort with " + sortingType + " algo");
-        try {
-            System.out.println("[DEBUG] View: " + uiView);
-            uiView.display("[DEBUG] Bridge: sort with " + sortingType + " algo");
-        } catch (Exception e) {
-            throw e;
-        }
+        sortMode = sortingType;
+        displaySortingParams();
 
     }
 
@@ -93,6 +90,11 @@ public class ControllerBridge implements UiBridgeWithSorting {
     public void setView(UserConsoleView uiView) {
         this.uiView = uiView;
         System.out.println("[DEBUG] View set: " + uiView);
+    }
+
+    @Override
+    public void displaySortingParams() {
+        System.out.println("Текущая сортировка: [" + EnumTranslations.translate(sortMode) + "], текущее поле для сортировки: [" + EnumTranslations.translate(fieldMode) + "]");
     }
 
 }

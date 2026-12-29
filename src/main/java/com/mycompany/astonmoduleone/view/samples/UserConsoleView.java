@@ -21,23 +21,23 @@ import java.util.ArrayList;
  * @author lexme
  */
 public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
-
+    
     private boolean exitCodeAccepted;
     private UserCommandMode progMode = UserCommandMode.REGULAR;
     private ArrayList<String> printList = new ArrayList<String>();
-
+    
     private Bus[] busesSample = new Bus[]{new Bus(123, "Nissan", 25000), new Bus(358, "Icarus", 25000)};
     AbstractCommandNode commandChain;
-
+    
     private final ArrayList<String> cachedManualLines = new ArrayList<String>();
     private int linesAmount = 0;
     private final UiBridgeWithSorting bridge;
-
+    
     public UserConsoleView(UiBridgeWithSorting bridge) {
         this.bridge = bridge;
-
+        
         commandChain = new SingleKeyCommand("start", UserCommandMode.ANY, this::startMessageAndReset);
-
+        
         commandChain
                 .then(new SingleKeyCommand("exit", UserCommandMode.ANY, () -> {
                     exitCodeAccepted = true;
@@ -53,18 +53,19 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
                 .then(new SourceWriter(this::generateAndWrite))
                 .then(new SortingCommand("sortWith", this::sortWith))
                 .then(new SortingCommand("sortBy", this::sortBy))
+                .then(new SingleKeyCommand("displaySort", bridge::displaySortingParams))
                 .then(new UnknownCommand(null));
-
+        
     }
-
+    
     public void collectionUiLoop() {
         System.out.println("Добро пожаловать!");
         startMessageAndReset();
-
+        
         BufferedReader r = new BufferedReader(
                 new InputStreamReader(System.in));
         String command = "";
-
+        
         while (!exitCodeAccepted) {
             try {
                 command = r.readLine();
@@ -72,17 +73,17 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
                 wrongCommandMessage();
                 continue;
             }
-
+            
             commandChain.execute(new CommandInputParams(command, progMode));
         }
-
+        
         System.out.println("До свидания!");
     }
-
+    
     private void wrongCommandMessage() {
         System.out.println("Команда не распознана. Введите help для списка доступных команд.");
     }
-
+    
     private void startMessageAndReset() {
         cachedManualLines.clear();
         linesAmount = 0;
@@ -92,8 +93,11 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
         System.out.println(" ● manual [количество элементов] для ручного ввода");
         System.out.println(" ● rand [количество элементов] для создания случайной коллекции");
         System.out.println("help для помощи");
+        System.out.println("~~~~~~");
+        bridge.displaySortingParams();
+        
     }
-
+    
     private void helpMessage() {
         progMode = UserCommandMode.REGULAR;
         System.out.println("start - вернуться к началу программы");
@@ -119,14 +123,14 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
         System.out.println("exit - выход из программы");
         System.out.println("==============================================================h");
     }
-
+    
     @Override
     public void readFromFile(Pair<Integer, String> pair) {
         linesAmount = pair.a();
         System.out.println("[DEBUG] Try read [" + pair.a() + "] from file: " + pair.b());
         bridge.readFromFile(pair);
     }
-
+    
     @Override
     public void readManually(Integer t) {
         progMode = UserCommandMode.INPUT;
@@ -135,13 +139,13 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
         System.out.println("[DEBUG] Try read [" + t + "] items manually");
         System.out.println("Введите данные автобусов в формате [номер]<пробел>[модель]<пробел>[пробег]");
         bridge.readManually(t);
-
+        
     }
-
+    
     private void readInputLine(String s) {
         cachedManualLines.add(s);
     }
-
+    
     public void finishInput() {
         progMode = UserCommandMode.REGULAR;
         System.out.println("[DEBUG] Manual input finished");
@@ -149,14 +153,14 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
             System.out.println("[DEBUG]  [" + i + "]:  " + cachedManualLines.get(i));
         }
     }
-
+    
     @Override
     public void generateRandom(Integer t) {
         linesAmount = t;
         System.out.println("[DEBUG] Generate [" + linesAmount + "] random lines");
         bridge.generateRandom(t);
     }
-
+    
     @Override
     public void writeCollectionToFile(String t) {
         System.out.println("[DEBUG] Try write sorted collection to file [" + t + "]");
@@ -173,19 +177,19 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
         System.out.println("[DEBUG] Show repetitions of element [" + t + "]");
         bridge.showElement(t);
     }
-
+    
     @Override
     public void display(String message) {
         System.out.println(message);
     }
-
+    
     @Override
     public void displayArray(Bus[] array) {
         for (int i = 0; i < array.length; i++) {
             System.out.println("[" + i + "]:  " + array[i].toString());
         }
     }
-
+    
     @Override
     public void generateAndWrite(Pair<Integer, String> pair) {
         try {
@@ -194,9 +198,9 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
         } catch (Exception e) {
             System.out.println("[ERROR] " + e);
         }
-
+        
     }
-
+    
     public void sortBy(String busVariableType) {
         switch (busVariableType.toLowerCase()) {
             case "number":
@@ -212,9 +216,9 @@ public class UserConsoleView implements DisplayMessage<Bus>, UiBridge {
                 System.out.println("Неизвестный вид поля!");
                 break;
         }
-
+        
     }
-
+    
     public void sortWith(String sorterType) {
         switch (sorterType.toLowerCase()) {
             case "bubble":

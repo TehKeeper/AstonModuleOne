@@ -18,4 +18,6 @@ public interface UiBridgeWithSorting extends UiBridge{
     public void sortWith(SortingMode sortingType);
 
     public void setView(UserConsoleView uiView);
+    
+    public void displaySortingParams();
 }

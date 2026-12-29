@@ -25,7 +25,7 @@ public abstract class ReaderCommand<T> extends AbstractCommandConsumerNode<T> {
     protected boolean conditionsMet(CommandInputParams behavoiurParams) {
         intAmount = 0;
         OutRecord<String[]> resultRec = conditionsResult(behavoiurParams);
-        System.out.println("[DEBUG] Conditions for key [" + getCommandKey() + "] result record " + resultRec + "");
+        //System.out.println("[DEBUG] Conditions for key [" + getCommandKey() + "] result record " + resultRec + "");
         return resultRec.result() && parseArray(resultRec.outValue());
     }
 

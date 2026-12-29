@@ -27,7 +27,7 @@ public class AstonModuleOne {
         UiBridgeWithSorting uiBridge = new ControllerBridge(busGenerator, writer);
         
         var uiView = new UserConsoleView(uiBridge);
-        uiBridge.setView(uiView);
+        //uiBridge.setView(uiView);
         
         uiView.collectionUiLoop();
         
