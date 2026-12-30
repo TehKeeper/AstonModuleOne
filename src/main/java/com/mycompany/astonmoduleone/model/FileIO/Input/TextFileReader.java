@@ -13,39 +13,42 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class TextFileReader implements BusCollectionStrategys {
     private final Validator<Bus> validator;
 
     public TextFileReader() {
-        this.validator = new BusValidator();
+        this(new BusValidator(" ", false));
     }
     public TextFileReader(String separator) {
-        this.validator = new BusValidator(separator);
+        this(new BusValidator(separator, false));
     }
     public TextFileReader(Validator<Bus> validator) {
-        this.validator = validator;
+        this.validator = Objects.requireNonNull(validator, "Валидатор не должен быть null.");
     }
 
     @Override
     public OutRecord<Bus[]> getCollectionRecord(int maxCount, String... paths) {
         if (maxCount <= 0) {
             System.out.println("amount должен быть >= 0. Текущее значение: " + maxCount);
-            return invalidResult();
+            return invalid();
         }
         if (paths == null || paths.length == 0) {
             System.out.println("Путь не должен быть пустым.");
-            return invalidResult();
+            return invalid();
         }
 
         List<Bus> result = new ArrayList<>();
         for (String path : paths) {
             if (result.size() >= maxCount) break;
-            if (path == null || path.isEmpty()) continue;
+            if (path == null || path.isBlank()) continue;
 
             try {
                 List<Bus> buses = readFile(path);
-                buses.stream().limit(maxCount - result.size()).forEach(result::add);
+                buses.stream()
+                        .limit(maxCount - result.size())
+                        .forEach(result::add);
             } catch (IllegalArgumentException | IllegalStateException e) {
                 System.out.println("Ошибка обработки файла " + path + ": " + e.getMessage());
             }
@@ -53,7 +56,7 @@ public class TextFileReader implements BusCollectionStrategys {
 
         if (result.isEmpty()) {
             System.out.println("Массив автобусов пуст.");
-            return invalidResult();
+            return invalid();
         }
 
         return new OutRecord<>(true, result.toArray(new Bus[0]));
@@ -82,7 +85,7 @@ public class TextFileReader implements BusCollectionStrategys {
         return validBuses;
     }
 
-    private OutRecord<Bus[]> invalidResult() {
+    private OutRecord<Bus[]> invalid() {
         return new OutRecord<>(false, new Bus[]{new Bus(0, "", 0)});
     }
 }
