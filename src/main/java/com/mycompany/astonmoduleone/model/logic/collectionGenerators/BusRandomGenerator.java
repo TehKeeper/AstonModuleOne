@@ -18,7 +18,12 @@ public class BusRandomGenerator extends BusRandomGeneratorBase {
     }
 
     protected Bus getRandomBus() {
-        return new Bus(random.nextInt(1,500), getRandomModel(), random.nextInt(1,99999));
+        Bus result = Bus.BusBuilder.builder()
+                .setModel(getRandomModel())
+                .setMileage(random.nextInt(1,99999))
+                .setNumber(random.nextInt(1,999))
+                .build();
+        return result;
     }
 
 }
